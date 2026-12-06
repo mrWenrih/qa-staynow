@@ -1,0 +1,28 @@
+﻿ID;Клас;Метод;Вимога;Викликів v1;Passed v1;Failed v1;Результат v1;Викликів v2;Passed v2;Failed v2;Результат v2;Перехід;Дефект;Коментар
+UT-23;AvailabilityTest;adjacentBookingsAreAvailable;BL70;2;0;2;Failed;2;2;0;Passed;Failed → Passed;D6 (#15);"D6 виправлено: v1 — 0/2, v2 — 2/2 pass; перетини (UT-24) лишились коректними. Кандидат Closed (verified)."
+UT-24;AvailabilityTest;overlappingBookingsNotAvailable;BL70;5;5;0;Passed;5;5;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-22;AvailabilityTest;refundCalculatesDifferenceCorrectly;BL60;2;1;1;Failed;2;1;1;Failed;Failed → Failed;D5 (#13);"D5 НЕ виправлено: v1 — 1/2, v2 — 1/2; виклик [2] (7 днів) дає 500.00 замість 1000.00. Reopened."
+UT-25;AvailabilityTest;bookingOccupiedRoomThrows;BL70;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-06;BookingValidatorContactTest;validEmailsAccepted;BL20;2;2;0;Passed;2;2;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-08;BookingValidatorContactTest;phoneDigitsCountBoundaries;BL20;3;3;0;Passed;3;3;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-09;BookingValidatorContactTest;invalidPhonePrefixAndChars;BL20;3;3;0;Passed;3;3;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-07;BookingValidatorContactTest;invalidEmailFormatsRejected;BL20;4;4;0;Passed;4;4;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-10;BookingValidatorContactTest;validateOverloadCollectsEmailPhoneErrors;BL20;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-05;BookingValidatorGuestsTest;guestsCapacityBoundaries;BL10;4;4;0;Passed;4;4;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-04;BookingValidatorTest;checkInRelativeToTodayBoundaries;BL10;3;2;1;Failed;3;2;1;Failed;Failed → Failed;D2 (#6);"D2 НЕ виправлено: v1 — 2/3, v2 — 2/3; виклик [1] (2026-05-31, today 2026-06-01) досі не дає CHECK_IN_IN_PAST. Reopened."
+UT-03;BookingValidatorTest;nightsBoundaries;BL10;3;2;1;Failed;3;3;0;Passed;Failed → Passed;D1 (#5);D1 підтверджено виправленим: v1 — 2/3 (30 ночей fail), v2 — 3/3 pass. Кандидат Closed (verified).
+UT-01;BookingValidatorTest;validBookingReturnsNoErrors;BL10;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-02;BookingValidatorTest;checkOutNotAfterCheckInFails;BL10;2;2;0;Passed;2;2;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-20;CancellationFeeTest;cancellationFeeBoundaries;BL60;6;5;1;Failed;6;5;1;Failed;Failed → Failed;D5 (#13);"D5 НЕ виправлено: v1 — 5/6, v2 — 5/6; виклик [2] (7 днів) дає 500.00 замість 0.00. Reopened."
+UT-21;CancellationFeeTest;cancellationFeeRejectsNullAndNegativeTotal;BL60;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+—;ExampleTest;twoWeekdayNightsRegularSeason;BL10/BL20, BL50 (зразок);1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;"Виданий зразок ExampleTest; не входить у 25 власних тестів і в норматив."
+—;ExampleTest;validBookingHasNoErrors;BL10/BL20, BL50 (зразок);1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;"Виданий зразок ExampleTest; не входить у 25 власних тестів і в норматив."
+UT-16;PriceCalculatorNightTest;longStayDiscountBoundaries;BL50;2;2;0;Passed;2;2;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-15;PriceCalculatorNightTest;nightPriceRoundedHalfUp;BL50;2;0;2;Failed;2;2;0;Passed;Failed → Passed;D3 (#12), D4 (#7);D3+D4 виправлено: v1 — 0/2, v2 — 2/2 pass (498.33 і 129.99). Кандидат Closed (verified).
+UT-17;PriceCalculatorNightTest;nightPriceWeekdayHasNoSurcharge;BL50;3;2;1;Failed;3;3;0;Passed;Failed → Passed;D3 (#12);D3 виправлено: v1 — 2/3 (пт fail), v2 — 3/3 pass. Кандидат Closed (verified).
+UT-13;PriceCalculatorSeasonTest;winterHighSeasonBoundaries;BL40;6;6;0;Passed;6;6;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-12;PriceCalculatorSeasonTest;summerHighSeasonBoundaries;BL40;4;4;0;Passed;4;4;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-14;PriceCalculatorSeasonTest;lowSeasonBoundaries;BL40;8;8;0;Passed;8;6;2;Failed;Passed → Failed;D7 (регресія v2, #19);"РЕГРЕСІЯ v2: v1 — 8/8 pass, v2 — 6/8; виклики [6] 2026-11-01 і [7] 2026-11-30 дають 1.00 замість 0.80. Новий дефект D7 (BL-40, Issue #19)."
+UT-19;PriceCalculatorTotalTest;invalidTotalParametersThrow;BL50;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-18;PriceCalculatorTotalTest;totalSumsNightsWithMixedSeasons;BL50;1;1;0;Passed;1;1;0;Passed;Passed → Passed;—;Без зміни результату.
+UT-11;PriceCalculatorWeekendTest;isWeekendNightDaysCheck;BL30;4;2;2;Failed;4;4;0;Passed;Failed → Passed;D3 (#12);D3 підтверджено виправленим: v1 — 2/4 (пт/нд), v2 — 4/4 pass. Кандидат Closed (verified).
