@@ -5,7 +5,7 @@
 **Дата автоматичного прогону:** 2026-12-06  
 **Виконавець:** Оніщук Ілля (ІТ)  
 **Середовище:** OpenJDK 17.0.21.1, Maven 3.10.0, Linux x86_64  
-**Об'єкти регресії:** модуль `ua.kpi.tzyapz.staynow` v1 `1.0.0` → v2 `2.0.0`; demo `https://automationintesting.online` (ручні кейси — шаблон, очікують прогону)
+**Об'єкти регресії:** модуль `ua.kpi.tzyapz.staynow` v1 `1.0.0` → v2 `2.0.0`; demo `https://automationintesting.online` (UI-набір виконано 2026-12-06; 28 ручних кейсів — шаблон, очікують прогону)
 
 > Це чернетка для вставки в «Звіт про якість продукту». Числа взяті з [`surefire-v1/`](surefire-v1/), [`surefire-v2/`](surefire-v2/), [`regression-log.xlsx`](regression-log.xlsx) і [`surefire-comparison.csv`](surefire-comparison.csv). Нічого не оцінювалося «на око»: кожен результат має XML/TXT-доказ Surefire.
 
@@ -18,7 +18,7 @@
 | Рівень | Інструмент | К-сть | Класи / сценарії | Запуск |
 |---|---|---:|---|---|
 | Юніт-тести бізнес-логіки | JUnit 5 (Jupiter 5.10.2) | **25 власних методів** (+2 `ExampleTest`) | `BookingValidatorTest`, `BookingValidatorGuestsTest`, `BookingValidatorContactTest`, `PriceCalculatorNightTest`, `PriceCalculatorWeekendTest`, `PriceCalculatorSeasonTest`, `PriceCalculatorTotalTest`, `CancellationFeeTest`, `AvailabilityTest` | `mvn -q -B test` |
-| UI-сценарії | Selenium WebDriver 4.21 + headless Chrome | **6 сценаріїв** | `AdminUiTest` — TC-01, TC-16, TC-17, TC-20; `ContactUiTest` — TC-13, TC-14 | `mvn -B test -Dgroups=ui -DexcludedGroups=none` |
+| UI-сценарії | Selenium WebDriver 4.21 + headless Chromium 158 | **6 сценаріїв** | `AdminUiTest` — TC-01, TC-16, TC-17, TC-20; `ContactUiTest` — TC-13, TC-14 | `mvn -B test -DexcludedGroups=none -Dtest=AdminUiTest,ContactUiTest` |
 | Ручні кейси (регресія demo) | ручне виконання | **28 кейсів** | `TC-01`–`TC-28` зі Спринта 3 | demo `https://automationintesting.online` |
 
 **Юніт-набір за класами:**
@@ -94,10 +94,10 @@ cd ../v2
 mvn -q -B test
 
 # UI-сценарії (окремо, на demo; у базовому прогоні виключені тегом ui)
-mvn -B test -Dgroups=ui -DexcludedGroups=none
+mvn -B test -DexcludedGroups=none -Dtest=AdminUiTest,ContactUiTest
 ```
 
-`excludedGroups=ui` задано в `pom.xml`, тому звичайний `mvn test` виконує лише юніт-набір. Для UI потрібні Chrome/Chromium і доступ до `https://automationintesting.online`; UI-тести використовують `WebDriverWait`, headless-режим і `driver.quit()` у `@AfterEach`.
+`excludedGroups=ui` задано в `pom.xml`, тому звичайний `mvn test` виконує лише юніт-набір. Для UI потрібні Chrome/Chromium і доступ до `https://automationintesting.online`; UI-тести використовують `WebDriverWait`, headless-режим і `driver.quit()` у `@AfterEach`. Прогін 2026-12-06: **6/6 Passed, `BUILD SUCCESS`**.
 
 ### 6.4. Зведені результати на v1
 
@@ -161,26 +161,29 @@ mvn -B test -Dgroups=ui -DexcludedGroups=none
 3. Виконано `mvn -q -B test` на v2; звіти збережено у [`surefire-v2/`](surefire-v2/).
 4. Зроблено по-методний і по-викличний diff; результати — [`surefire-comparison.csv`](surefire-comparison.csv), [`surefire-invocations.csv`](surefire-invocations.csv), [`regression-log.xlsx`](regression-log.xlsx).
 5. Для кожного зміненого результату оновлено статус дефекту; новий дефект описано в [`defects-regression.md`](defects-regression.md).
+6. UI-сценарії `UI-01`–`UI-06` виконано проти demo `https://automationintesting.online` 2026-12-06: `mvn -B test -DexcludedGroups=none -Dtest=AdminUiTest,ContactUiTest` — **6/6 Passed**, `BUILD SUCCESS`.
 
 ### 7.2. Зведення журналу «до / після»
 
 | Тип кейсів | Усього | v1 Passed | v1 Failed | v1 Blocked | v1 Skipped | v2 Passed | v2 Failed | v2 Blocked | v2 Skipped | v2 Очікує |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | JUnit | 25 | 17 | 8 | 0 | 0 | **21** | **4** | 0 | **0** | 0 |
-| WebDriver | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **6** |
+| WebDriver | 6 | 6 | 0 | 0 | 0 | **6** | 0 | 0 | 0 | 0 |
 | ручний | 28 | 14 | 9 | 5 | 0 | 0 | 0 | 0 | 0 | **28** |
-| **Разом** | **59** | **37** | **17** | **5** | **0** | **21** | **4** | **0** | **0** | **34** |
+| **Разом** | **59** | **37** | **17** | **5** | **0** | **27** | **4** | **0** | **0** | **28** |
 
 **Пояснення до таблиці:**
 
 - **JUnit v2** — фактичні результати прогону 2026-12-06. На рівні методів: 21 Passed / 4 Failed; на рівні 76 викликів: 71 Passed / 5 Failed.
-- **WebDriver і ручні v2** — шаблон, а не виконаний прогін. `Очікує` — не фінальний статус; після прогону замінюється на `Passed` / `Failed` / `Blocked`. **Skipped = 0**: жоден кейс не позначено як свідомо пропущений.
+- **WebDriver v2** — фактичні результати прогону 2026-12-06 на demo: **6/6 Passed**, усі переходи `Passed → Passed`, `BUILD SUCCESS`.
+- **Ручні v2** — шаблон, а не виконаний прогін. `Очікує` — не фінальний статус; після прогону замінюється на `Passed` / `Failed` / `Blocked`. **Skipped = 0**: жоден кейс не позначено як свідомо пропущений.
 - **v1** — історична база: 28 ручних кейсів Спринта 3, 25 JUnit-методів і 6 UI-сценаріїв Спринта 4.
 
 **Pass Rate:**
 
 - JUnit v2: `21 / (21 + 4) = 84,0 %` — нижче порога К4 (≥ 90 %) через 4 падіння.
-- Повний набір v2 поки не обчислюється: 34 кейси очікують ручного/UI прогону. Після їх заповнення формула: `PR = passed / (passed + failed) × 100 %`; `Blocked` і `Skipped` у знаменник не входять.
+- Автоматизований набір v2 (JUnit + WebDriver): `27 / (27 + 4) = 87,1 %` — також нижче порога К4 (≥ 90 %) через 4 падіння JUnit.
+- Повний набір v2 поки не обчислюється: 28 ручних кейсів очікують прогону. Після їх заповнення формула: `PR = passed / (passed + failed) × 100 %`; `Blocked` і `Skipped` у знаменник не входять.
 - v1 (історично): `37 / (37 + 17) = 68,5 %` від виконаних 54; 5 кейсів були `Blocked` через `BUG-001`.
 
 ### 7.3. По-методне порівняння Surefire v1 / v2
@@ -269,7 +272,7 @@ mvn -B test -Dgroups=ui -DexcludedGroups=none
 1. **К2 (безумовний) — порушено.** Один перехід `Passed → Failed` (`D7`, BL-40, листопад). За планом регресії це означає **`no-go`** до виправлення й повторного прогону, незалежно від результатів ручних кейсів.
 2. **К1 — попередньо не підтверджено для повного продукту.** У модулі відкритих `Blocker`/`Critical` немає (`D7` — Major), але `BUG-001` (Blocker demo, `F20`) потребує ручної перевірки на demo.
 3. **D2 і D5 — `Reopened`.** Заявлені виправлення не підтверджені; це не нова регресія, але дефекти лишаються відкритими.
-4. **К4 (Pass Rate) — попередньо 84,0 % на JUnit v2.** Нижче порога 90 %, але остаточний показник залежить від 28 ручних і 6 UI-кейсів, які ще не виконані.
+4. **К4 (Pass Rate) — попередньо 87,1 % на автоматизованому наборі v2** (`27 / 31`: 25 JUnit-методів + 6 UI-сценаріїв). Нижче порога 90 %, але остаточний показник залежить від 28 ручних кейсів, які ще не виконані.
 5. **Рекомендації для розробників перед випуском (умова для отримання `go`):** виправити `D7` (додати `Month.NOVEMBER`), `D2` (`checkIn.isBefore(today)`) і `D5` (`>= FREE_CANCELLATION_DAYS`), після чого повторити `mvn -q -B test` на v2. Це **не задача команди тестування у межах Спринта 5**: команда тестування фіксує дефекти та надає рекомендації, а виправлення й повторний прогін виконують розробники. Після виправлень команда тестування переверифікує дефекти й поновить Surefire v2, журнал та Issues; далі — ручний прогін demo, заповнення [`regression-log.xlsx`](regression-log.xlsx) і фінальне рішення `go / no-go` за К1–К5.
 
 ### 7.8. Посилання на файли
