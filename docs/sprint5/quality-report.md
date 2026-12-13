@@ -17,10 +17,10 @@
 | **Однораз Олександр** | `@Ostrigoth` | ТА | КТ | СМ | ТА | **СМ** |
 
 **Репозиторії та трекери команди:**
-- Репозиторій автотестів і Спринтів 4–5: `https://github.com/mrWenrih/qa-staynow`
-- Трекер дефектів модуля (`v1` / `v2`): `https://github.com/mrWenrih/qa-staynow/issues`
-- Репозиторій досьє Спринтів 1–3: `https://github.com/tiktakson/tzyaps1`
-- Трекер дефектів demo-застосунку: `https://github.com/tiktakson/tzyaps1/issues`
+- Репозиторій автотестів і Спринтів 4–5: [mrWenrih/qa-staynow](https://github.com/mrWenrih/qa-staynow)
+- Трекер дефектів модуля (`v1` / `v2`): [mrWenrih/qa-staynow/issues](https://github.com/mrWenrih/qa-staynow/issues)
+- Репозиторій досьє Спринтів 1–3: [tiktakson/tzyaps1](https://github.com/tiktakson/tzyaps1)
+- Трекер дефектів demo-застосунку: [tiktakson/tzyaps1/issues](https://github.com/tiktakson/tzyaps1/issues)
 
 ---
 
@@ -32,7 +32,7 @@
 **Три ключові числа, що визначили рішення:**
 
 1. **1 відкритий регресійний дефект у модулі `v2`** (`D7` / Issue `#19`, `BL40`, Major/P2: під час рефакторингу втрачено `Month.NOVEMBER` у низькому сезоні → +25 % переплати за ніч у листопаді) — **порушено безумовний критерій К2 (поріг: 0)**.
-2. **Pass Rate = 83,1 % (`49 / 59` виконаних кейсів, `10 Failed`, `0 Blocked`)** — **порушено умовний критерій К4 (поріг: ≥ 90 %)** через 4 падіння JUnit (`D2`, `D5`, `D7`) та 6 падінь ручних кейсів demo (`BUG-002`…`BUG-006`).
+2. **Pass Rate = 83,1 % (`49 / 59` виконаних кейсів, `10 Failed`, `0 Blocked`)** — **порушено умовний критерій К4 (поріг: ≥ 90 %)** через 4 падіння JUnit (`D2`, `D5`, `D7`) та 6 падінь ручних кейсів demo (5 дефектів `BUG-002`…`BUG-006`; `BUG-003` спричиняє падіння двох кейсів — `TC-05` і `TC-06`).
 3. **Покриття вимог = 76,9 % (`30 / 39`, усі `21 / 21` вимог High = 100 %)** при **0 відкритих Blocker/Critical** — критерії **К1**, **К3** та **К5** виконано, проте в модулі залишилися **2 `Reopened` дефекти** (`D2`, `D5`), а щільність дефектів у бізнес-логіці становить **10,0 на 10 вимог** (найслабша зона продукту).
 
 **Умова повторного перегляду:** виправлення `D7`, `D2`, `D5` у модулі `v2` закриє безумовний К2 і підвищить Pass Rate до **53 / 59 = 89,8 %** (достатньо лише для `умовного go`); для повного **`go`** (`PR ≥ 90 %`, мінімум `54 / 59 = 91,5 %`) додатково потрібне виправлення щонайменше одного дефекту demo (наприклад, `BUG-003` — валідація дат у віджеті, що дасть **`55 / 59 = 93,2 %`**).
@@ -56,17 +56,17 @@
 
 У Спринті 1 змодельовано 2 ключові процеси в нотації BPMN 2.0 (та описано 2 суміжні процеси — поселення/виселення і налаштування тарифів). Нижче наведено модель процесу **«Бронювання номера»** (пули «Гість» та «СтейНау» з доріжками «Сайт» і «Менеджер готелю», підпроцеси розрахунку ціни й підготовки номера, шлюзи XOR та паралельний AND).
 
-![BPMN-модель ключового процесу «Бронювання номера»](../../../tzyaps1/docs/sprint1/bpmn/01_booking.png)
+![BPMN-модель ключового процесу «Бронювання номера»](https://raw.githubusercontent.com/tiktakson/tzyaps1/main/docs/sprint1/bpmn/01_booking.png)
 
-*Посилання на повні артефакти Спринта 1 (репозиторій `tzyaps1`):*
-- Профіль продукту і процеси: `tzyaps1/docs/sprint1/product.md`
-- BPMN-модель 1 «Бронювання номера»: `tzyaps1/docs/sprint1/bpmn/01_booking.drawio`, `01_booking.png`
-- BPMN-модель 2 «Скасування і повернення коштів»: `tzyaps1/docs/sprint1/bpmn/02_cancellation.drawio`, `02_cancellation.png`
-- Протокол рецензування моделей: `tzyaps1/docs/sprint1/bpmn/review.md`
+*Посилання на повні артефакти Спринта 1 (репозиторій [`tzyaps1`](https://github.com/tiktakson/tzyaps1)):*
+- Профіль продукту і процеси: [`tzyaps1/docs/sprint1/product.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/product.md)
+- BPMN-модель 1 «Бронювання номера»: [`01_booking.drawio`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/bpmn/01_booking.drawio), [`01_booking.png`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/bpmn/01_booking.png)
+- BPMN-модель 2 «Скасування і повернення коштів»: [`02_cancellation.drawio`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/bpmn/02_cancellation.drawio), [`02_cancellation.png`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/bpmn/02_cancellation.png)
+- Протокол рецензування моделей: [`tzyaps1/docs/sprint1/bpmn/review.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/bpmn/review.md)
 
 ### 1.3. Беклог вимог нової функції (User Stories)
 
-За замовленням на функцію «Сезонні тарифи та політика скасування» (очікування `E1`–`E5`) сформовано **9 User Stories** (`tzyaps1/docs/sprint1/backlog.xlsx`):
+За замовленням на функцію «Сезонні тарифи та політика скасування» (очікування `E1`–`E5`) сформовано **9 User Stories** ([`tzyaps1/docs/sprint1/backlog.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/backlog.xlsx)):
 
 | ID | Роль | Суть історії | Пріоритет | Очікування |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@
 
 ### 2.1. Обсяг специфікації `SRS 1.1`
 
-Початкову специфікацію `SN-SRS-01 v1.0` перевірили 4 незалежні аудитори (по 2 аудитори на кожен розділ). Після аудиту затверджено виправлену **`SRS 1.1`** (`tzyaps1/docs/sprint2/SRS-1.1.md`), яка містить **39 активних вимог** (вимогу `BL80` вилучено як дублікат `BL60`, другий дублікат `F80` перенумеровано на `F85`, безіменній вимозі розділу 4 присвоєно `GUI100`):
+Початкову специфікацію `SN-SRS-01 v1.0` перевірили 4 незалежні аудитори (по 2 аудитори на кожен розділ). Після аудиту затверджено виправлену **`SRS 1.1`** ([`tzyaps1/docs/sprint2/SRS-1.1.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/SRS-1.1.md)), яка містить **39 активних вимог** (вимогу `BL80` вилучено як дублікат `BL60`, другий дублікат `F80` перенумеровано на `F85`, безіменній вимозі розділу 4 присвоєно `GUI100`):
 
 | Розділ SRS 1.1 | Активних вимог | High | Medium | Low |
 |---|---:|---:|---:|---:|
@@ -118,13 +118,13 @@
 4. **`BL30` (Однозначність):** «ночі у вихідні» уточнено як ночі з початком у **п'ятницю або суботу** (`FRIDAY` / `SATURDAY`), що дало змогу виявити дефект `D3` у модулі `v1`.
 5. **`BL10` (Повнота):** у формулюванні пропущено правила для параметрів `guests` і `capacity`; додано умову `1 ≤ guests ≤ capacity` та коди помилок.
 
-*Артефакти Спринта 2:* `tzyaps1/docs/sprint2/SRS-1.1.md`, `tzyaps1/docs/sprint2/requirements-defects.md`, `tzyaps1/docs/sprint2/requirements-defects.xlsx`.
+*Артефакти Спринта 2:* [`tzyaps1/docs/sprint2/SRS-1.1.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/SRS-1.1.md), [`requirements-defects.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/requirements-defects.md), [`requirements-defects.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/requirements-defects.xlsx).
 
 ---
 
 ## 3. Стратегія тестування (Спринт 2)
 
-У Плані тестування (`tzyaps1/docs/sprint2/test-plan.md`) визначено **7 рівнів тестування** та оцінено всі 24 типи: **12 типів визнано застосовними**, а **12 — незастосовними** (інтерфейсів, інсталяційне, об'ємне, доступності кластера, i18n/l10n, стресове, стрибкове, порівняльне, стабільності, витоків пам'яті, вузьких місць — через модель SaaS, англомовний demo та відсутність вимог у SRS).
+У Плані тестування ([`tzyaps1/docs/sprint2/test-plan.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/test-plan.md)) визначено **7 рівнів тестування** та оцінено всі 24 типи: **12 типів визнано застосовними**, а **12 — незастосовними** (інтерфейсів, інсталяційне, об'ємне, доступності кластера, i18n/l10n, стресове, стрибкове, порівняльне, стабільності, витоків пам'яті, вузьких місць — через модель SaaS, англомовний demo та відсутність вимог у SRS).
 
 ### Що реально виконано за семестр, що ні й чому
 
@@ -163,7 +163,7 @@
 | **Очікуваний результат** | Форма зникає; на її місці відображається подяка «Thanks for getting in touch Maxym Lubchenko!» та тема «Reservation question»; `POST /ui-api/message` повертає успішний статус. |
 | **Результат (v1 / v2)** | **Passed** (С3) → **Passed** (С5, підтверджено також автотестом `UI-05` та перевіркою ТА) |
 
-*Повні артефакти Спринта 3:* `tzyaps1/docs/sprint3/test-cases.xlsx`, `execution-log.xlsx`, `test-matrix.xlsx`, `test-summary-report.md`.
+*Повні артефакти Спринта 3:* [`tzyaps1/docs/sprint3/test-cases.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/test-cases.xlsx), [`execution-log.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/execution-log.xlsx), [`test-matrix.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/test-matrix.xlsx), [`test-summary-report.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/test-summary-report.md).
 
 ---
 
@@ -340,4 +340,4 @@ mvn -B test -DexcludedGroups=none -Dtest=AdminUiTest,ContactUiTest    # 6 UI-с�
 - Звіти Surefire «до / після»: [`surefire-v1/`](surefire-v1/), [`surefire-v2/`](surefire-v2/), [`surefire-comparison.csv`](surefire-comparison.csv), [`surefire-invocations.csv`](surefire-invocations.csv)
 - Регресійний дефект `D7` та верифікація: [`defects-regression.md`](defects-regression.md), [`sections-6-7.md`](sections-6-7.md)
 - Артефакти Спринта 4: [`../coverage-matrix.md`](../coverage-matrix.md), [`../ui-scenarios.md`](../ui-scenarios.md), [`../surefire-summary.md`](../surefire-summary.md)
-- Артефакти Спринтів 1–3 (`tzyaps1`): `docs/sprint1/product.md`, `docs/sprint1/backlog.xlsx`, `docs/sprint2/SRS-1.1.md`, `docs/sprint2/requirements-defects.md`, `docs/sprint2/test-plan.md`, `docs/sprint3/test-cases.xlsx`, `docs/sprint3/test-summary-report.md`
+- Артефакти Спринтів 1–3 ([`tiktakson/tzyaps1`](https://github.com/tiktakson/tzyaps1)): [`product.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/product.md), [`backlog.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint1/backlog.xlsx), [`SRS-1.1.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/SRS-1.1.md), [`requirements-defects.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/requirements-defects.md), [`test-plan.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint2/test-plan.md), [`test-cases.xlsx`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/test-cases.xlsx), [`test-summary-report.md`](https://github.com/tiktakson/tzyaps1/blob/main/docs/sprint3/test-summary-report.md)
