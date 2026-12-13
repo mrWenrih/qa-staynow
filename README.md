@@ -73,9 +73,10 @@ mvn -v   # Java version: 17.x
 |---|---|
 | `src/main/java/ua/kpi/tzyapz/staynow/` | модуль v1: `BookingValidator`, `BookingError`, `PriceCalculator`, `Availability` (байт-у-байт як видано, не змінюється) |
 | `src/test/java/ua/kpi/tzyapz/staynow/` | юніт-тести бізнес-логіки (9 власних класів + `ExampleTest`) |
-| `ui/` | заплановані UI-тести Selenium для `src/test/java/ua/kpi/tzyapz/staynow/ui/` (готує інший учасник; у цій гілці файлів немає) |
+| `src/test/java/ua/kpi/tzyapz/staynow/ui/` | 6 WebDriver UI-тестів (`AdminUiTest`, `ContactUiTest`, `@Tag("ui")`) |
 | `selenium-ide/` | `staynow.side` та експортовані Java-класи Selenium IDE |
-| `docs/` | `coverage-matrix.md` (матриця покриття і реєстр дефектів), `ui-scenarios.md`, `surefire-summary.md` (протокол запуску) |
+| `docs/` | артефакти Спринта 4: `coverage-matrix.md`, `ui-scenarios.md`, `surefire-summary.md` |
+| `docs/sprint5/` | артефакти Спринта 5: план регресії, журнал, матриця простежуваності, Surefire `v1`/`v2`, звіт про якість (`MD`/`DOCX`/`PDF`) |
 
 ## Хто що написав
 
@@ -94,9 +95,34 @@ mvn -v   # Java version: 17.x
 | `AvailabilityTest` | Дубчак Богдан (@neuror1ston) | ІТ |
 | `ExampleTest` | Оніщук Ілья (@mrWenrih) | виданий зразок, до розподілу не входить |
 
+## Спринт 5: регресія та звіт про якість
+
+Повторне регресійне тестування виконано `06.12.2026` (ІТ — Оніщук Ілля) та незалежно перевірено `10.12.2026` (ТА — Свідзінський Антон, `14/28` ручних кейсів) на модулі `staynow-module` v2 (`2.0.0`) і demo `https://automationintesting.online`.
+
+- **Рішення `go / no-go`:** **`NO-GO`** — порушено безумовний критерій **К2** (новий регресійний дефект модуля v2 `D7` / [#19](https://github.com/mrWenrih/qa-staynow/issues/19), `BL-40`: втрачено `Month.NOVEMBER` у низькому сезоні) та умовний критерій **К4** (`Pass Rate = 83,1 %` при порозі `≥ 90 %`).
+- **Ключові метрики v2:** покриття вимог `SRS 1.1` — **76,9 %** (`30/39`, High `21/21 = 100 %`, **К3** виконано); повнота виконання — **100 %** (`59/59`, `0 Blocked`, **К5** виконано); `Pass Rate` — **83,1 %** (`49 Passed / 10 Failed`: JUnit `21/25` / `71/76` викликів Surefire, WebDriver `6/6`, ручні `22/28`); автоматизація — **52,5 %** (`31/59`).
+- **Дефекти (`16` усього: `9` відкритих / `7` закритих; `0` відкритих `Blocker`/`Critical` — К1 виконано):**
+  - Модуль v2 (`mrWenrih/qa-staynow/issues`): **4 `Closed (verified)`** (`D1` [#5](https://github.com/mrWenrih/qa-staynow/issues/5), `D3` [#12](https://github.com/mrWenrih/qa-staynow/issues/12), `D4` [#7](https://github.com/mrWenrih/qa-staynow/issues/7), `D6` [#15](https://github.com/mrWenrih/qa-staynow/issues/15)), **2 `Reopened`** (`D2` [#6](https://github.com/mrWenrih/qa-staynow/issues/6), `D5` [#13](https://github.com/mrWenrih/qa-staynow/issues/13)), **1 `New` регресія v2** (`D7` [#19](https://github.com/mrWenrih/qa-staynow/issues/19)).
+  - Demo (`tiktakson/tzyaps1/issues`): **3 `Closed (not reproducible)`** (`BUG-001` [#15](https://github.com/tiktakson/tzyaps1/issues/15), `BUG-007` [#23](https://github.com/tiktakson/tzyaps1/issues/23), `BUG-008` [#24](https://github.com/tiktakson/tzyaps1/issues/24)), **6 `Open`** (`BUG-002`…`BUG-006` [#16](https://github.com/tiktakson/tzyaps1/issues/16), [#19](https://github.com/tiktakson/tzyaps1/issues/19), [#20](https://github.com/tiktakson/tzyaps1/issues/20), [#21](https://github.com/tiktakson/tzyaps1/issues/21), [#22](https://github.com/tiktakson/tzyaps1/issues/22) та `BUG-009` [#28](https://github.com/tiktakson/tzyaps1/issues/28)).
+
+### Основні артефакти Спринта 5 (`docs/sprint5/`)
+
+| Артефакт | Призначення |
+|---|---|
+| [`docs/sprint5/quality-report.pdf`](docs/sprint5/quality-report.pdf) ([`.docx`](docs/sprint5/quality-report.docx), [`.md`](docs/sprint5/quality-report.md)) | Зведений «Звіт про якість продукту «СтейНау»» (титул, резюме `NO-GO`, 9 розділів, додатки) |
+| [`docs/sprint5/regression-plan.md`](docs/sprint5/regression-plan.md) | План регресії та критерії `go / no-go` (`К1–К5`), зафіксовані до прогону |
+| [`docs/sprint5/regression-log.xlsx`](docs/sprint5/regression-log.xlsx) | Журнал регресії на 59 кейсів, «Підсумок», звірка Surefire та «Перевірка ТА» |
+| [`docs/sprint5/traceability-matrix.xlsx`](docs/sprint5/traceability-matrix.xlsx) | Матриця простежуваності (39 вимог `SRS 1.1`), «Непокриті», «Дефекти», 7 метрик |
+| [`docs/sprint5/defects-regression.md`](docs/sprint5/defects-regression.md), [`docs/sprint5/sections-6-7.md`](docs/sprint5/sections-6-7.md), [`docs/sprint5/section-8-quality-metrics.md`](docs/sprint5/section-8-quality-metrics.md) | Детальний опис регресії `D7`, верифікація `v1→v2`, автоматизація та розгорнуті метрики |
+| [`docs/sprint5/surefire-v1/`](docs/sprint5/surefire-v1/), [`docs/sprint5/surefire-v2/`](docs/sprint5/surefire-v2/) | Збережені звіти Surefire «до / після» (по 10 `.xml` + 10 `.txt`) та CSV-diff |
+| [`docs/sprint5/ta-crosscheck.md`](docs/sprint5/ta-crosscheck.md) | Незалежна повторна перевірка ТА (`14/28` ручних кейсів) |
+
 ## Посилання
 
-- Issues проєкту: https://github.com/mrWenrih/qa-staynow/issues
-- Матриця покриття: [`docs/coverage-matrix.md`](docs/coverage-matrix.md)
-- Протокол Surefire: [`docs/surefire-summary.md`](docs/surefire-summary.md)
+- Трекер дефектів модуля (`v1`/`v2`, зокрема регресія `#19`): https://github.com/mrWenrih/qa-staynow/issues
+- Трекер дефектів demo-застосунку (`BUG-001`…`BUG-009`): https://github.com/tiktakson/tzyaps1/issues
+- Репозиторій досьє Спринтів 1–3: https://github.com/tiktakson/tzyaps1
+- Звіт про якість продукту (Спринт 5): [`docs/sprint5/quality-report.pdf`](docs/sprint5/quality-report.pdf)
+- Журнал регресії та матриця простежуваності: [`docs/sprint5/regression-log.xlsx`](docs/sprint5/regression-log.xlsx), [`docs/sprint5/traceability-matrix.xlsx`](docs/sprint5/traceability-matrix.xlsx)
+- Матриця покриття та протокол Surefire (Спринт 4): [`docs/coverage-matrix.md`](docs/coverage-matrix.md), [`docs/surefire-summary.md`](docs/surefire-summary.md)
 - Таблиця задач: [google_table](https://docs.google.com/spreadsheets/d/10ezWuOd5-dbboyAZT2WKKzMGLRh42oHpzkAVpbE92hE/edit?gid=1214524422#gid=1214524422)
