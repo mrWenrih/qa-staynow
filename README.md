@@ -115,6 +115,9 @@ mvn -v   # Java version: 17.x
 | [`docs/sprint5/traceability-matrix.xlsx`](docs/sprint5/traceability-matrix.xlsx) | Матриця простежуваності (39 вимог `SRS 1.1`), «Непокриті», «Дефекти», 7 метрик |
 | [`docs/sprint5/defects-regression.md`](docs/sprint5/defects-regression.md), [`docs/sprint5/sections-6-7.md`](docs/sprint5/sections-6-7.md), [`docs/sprint5/section-8-quality-metrics.md`](docs/sprint5/section-8-quality-metrics.md) | Детальний опис регресії `D7`, верифікація `v1→v2`, автоматизація та розгорнуті метрики |
 | [`docs/sprint5/surefire-v1/`](docs/sprint5/surefire-v1/), [`docs/sprint5/surefire-v2/`](docs/sprint5/surefire-v2/) | Збережені звіти Surefire «до / після» (по 10 `.xml` + 10 `.txt`) та CSV-diff |
+| [`docs/sprint5/presentation.pdf`](docs/sprint5/presentation.pdf) | Презентація до фінального захисту (10 слайдів, 16:9) |
+| [`docs/sprint5/review-checklist.md`](docs/sprint5/review-checklist.md) | Чекліст внутрішньої рецензії СМ та перевірки DoD |
+| [`docs/sprint5/tasks.md`](docs/sprint5/tasks.md) ([`task-board.xlsx`](docs/sprint5/task-board.xlsx)) | Таблиця розподілу задач Спринта 5 (`16/18` виконано; посилання на Google Sheets) |
 | [`docs/sprint5/ta-crosscheck.md`](docs/sprint5/ta-crosscheck.md) | Незалежна повторна перевірка ТА (`14/28` ручних кейсів) |
 
 ## Посилання
